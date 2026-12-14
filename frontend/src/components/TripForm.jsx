@@ -9,6 +9,21 @@ const EXAMPLES = [
   { origin: 'Delhi, India', destination: 'Jaipur, India', loadLb: 28000 },
 ]
 
+// Known destination suffixes that suggest a country/region.
+const REGION_HINTS = [
+  [/\bindia\b/i, 'India'],
+  [/\busa\b|\bUnited States\b|, [A-Z]{2}$/i, 'USA'],
+  [/\buk\b|\bUnited Kingdom\b|\bengland\b/i, 'UK'],
+  [/\baustralia\b/i, 'Australia'],
+]
+
+function detectRegion(text) {
+  for (const [re, label] of REGION_HINTS) {
+    if (re.test(text)) return label
+  }
+  return null
+}
+
 export default function TripForm({ onSubmit, loading }) {
   const [form, setForm] = useState({
     origin: EXAMPLES[0].origin,
@@ -17,7 +32,18 @@ export default function TripForm({ onSubmit, loading }) {
     loadLb: EXAMPLES[0].loadLb,
     intervalMi: 25,
   })
+
   const set = (key) => (value) => setForm((f) => ({ ...f, [key]: value }))
+
+  // When origin changes, clear the destination if it looks like a different region.
+  const setOrigin = (value) => {
+    setForm((f) => {
+      const originRegion = detectRegion(value)
+      const destRegion = detectRegion(f.destination)
+      const mismatch = originRegion && destRegion && originRegion !== destRegion
+      return { ...f, origin: value, destination: mismatch ? '' : f.destination }
+    })
+  }
 
   return (
     <form
@@ -27,7 +53,7 @@ export default function TripForm({ onSubmit, loading }) {
         onSubmit(form)
       }}
     >
-      <PlaceInput label="Origin" value={form.origin} onChange={set('origin')} placeholder="City, address or lat,lon" />
+      <PlaceInput label="Origin" value={form.origin} onChange={setOrigin} placeholder="City, address or lat,lon" />
       <PlaceInput label="Destination" value={form.destination} onChange={set('destination')} placeholder="City, address or lat,lon" />
       <div className="row">
         <label className="field">

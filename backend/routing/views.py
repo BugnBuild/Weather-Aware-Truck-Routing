@@ -83,8 +83,15 @@ def plan(request):
 
         origin = ors.geocode(body.get("origin", ""))
         destination = ors.geocode(body.get("destination", ""))
-        if geo.haversine_mi((origin.lat, origin.lon), (destination.lat, destination.lon)) < 1:
+        straight_mi = geo.haversine_mi((origin.lat, origin.lon), (destination.lat, destination.lon))
+        if straight_mi < 1:
             raise BadRequest("Origin and destination are the same place.")
+        if straight_mi > 3_700:
+            raise BadRequest(
+                f"Origin and destination are {round(straight_mi):,} miles apart. "
+                "The routing service only supports trips within one continent (under ~3,700 mi / 6,000 km). "
+                "Please choose an origin and destination in the same country or region."
+            )
 
         raw_routes = ors.get_routes(origin, destination, want=3)
         last_arrival = departure + timedelta(seconds=max(r.duration_s for r in raw_routes))
