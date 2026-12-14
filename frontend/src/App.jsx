@@ -4,7 +4,7 @@ import ForecastControls from './components/ForecastControls'
 import MapView from './components/MapView'
 import RouteCards from './components/RouteCards'
 import TripForm from './components/TripForm'
-import { fetchHeatmap, planTrip } from './lib/api'
+import { autocomplete, fetchHeatmap, planTrip } from './lib/api'
 import { localInputToIso } from './lib/format'
 
 export default function App() {
@@ -35,6 +35,14 @@ export default function App() {
     setHeat(null)
     setHeatError('')
     setFocus(null)
+
+    // Fly to the origin region immediately while the plan loads.
+    try {
+      const geo = await autocomplete(form.origin, ctrl.signal)
+      const first = geo?.results?.[0]
+      if (first) setFocus({ lat: first.lat, lon: first.lon })
+    } catch { /* non-critical */ }
+
     try {
       const departure = localInputToIso(form.departure)
       const result = await planTrip({ ...form, departure }, ctrl.signal)

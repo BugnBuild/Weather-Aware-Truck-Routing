@@ -143,6 +143,12 @@ def _directions(coords_lonlat: list[list[float]], alternatives: int, snap_radius
                 message = resp.json().get("error", {}).get("message", resp.text)
             except ValueError:
                 message = resp.text
+            # Turn the raw ORS distance-limit message into plain English.
+            if "6000000" in message or "greater than 6000" in message:
+                raise RoutingError(
+                    "This trip is too long for the routing service (over 6,000 km / 3,700 mi). "
+                    "Try a shorter route within one continent."
+                )
             raise RoutingError(f"Routing service: {message}")
         return resp.json()
 

@@ -65,7 +65,7 @@ function FitToPlan({ plan }) {
 function FlyTo({ target }) {
   const map = useMap()
   useEffect(() => {
-    if (target) map.flyTo([target.lat, target.lon], Math.max(map.getZoom(), 9), { duration: 0.6 })
+    if (target) map.flyTo([target.lat, target.lon], Math.max(map.getZoom(), 5), { duration: 0.8 })
   }, [map, target])
   return null
 }
@@ -102,7 +102,7 @@ export default function MapView({ plan, selectedId, onSelect, heat, metric, hour
   const routes = plan ? [...plan.routes].sort((a, b) => (a.id === selectedId) - (b.id === selectedId)) : []
 
   return (
-    <MapContainer center={[39.5, -98.35]} zoom={4} preferCanvas className="map" zoomControl>
+    <MapContainer center={[20, 0]} zoom={2} preferCanvas className="map" zoomControl>
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
         url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
