@@ -5,7 +5,8 @@ import PlaceInput from './PlaceInput'
 const EXAMPLES = [
   { origin: 'Denver, CO', destination: 'Salt Lake City, UT', loadLb: 42000 },
   { origin: 'Chicago, IL', destination: 'Minneapolis, MN', loadLb: 28000 },
-  { origin: 'Dallas, TX', destination: 'Oklahoma City, OK', loadLb: 35000 },
+  { origin: 'Mumbai, India', destination: 'Pune, India', loadLb: 35000 },
+  { origin: 'Delhi, India', destination: 'Jaipur, India', loadLb: 28000 },
 ]
 
 export default function TripForm({ onSubmit, loading }) {

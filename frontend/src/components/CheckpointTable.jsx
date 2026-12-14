@@ -4,6 +4,7 @@ export default function CheckpointTable({ route, onFocus }) {
   return (
     <div className="checkpoints">
       <h3>{route.name} checkpoints</h3>
+      <div className="checkpoints-scroll">
       <table>
         <thead>
           <tr>
@@ -35,6 +36,7 @@ export default function CheckpointTable({ route, onFocus }) {
           })}
         </tbody>
       </table>
+      </div>
       <p className="hint">Rain and snow in inches per hour. Click a row to show it on the map.</p>
     </div>
   )

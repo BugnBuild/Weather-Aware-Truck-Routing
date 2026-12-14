@@ -112,8 +112,9 @@ input, select { font: inherit; }
 .worst { font-size: 12px; font-weight: 600; }
 
 .checkpoints h3 { font-size: 14px; margin: 4px 0 6px; }
+.checkpoints-scroll { max-height: 240px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; }
 .checkpoints table { width: 100%; border-collapse: collapse; font-size: 12px; }
-.checkpoints th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding: 4px; }
+.checkpoints th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding: 4px; position: sticky; top: 0; background: #fff; z-index: 1; }
 .checkpoints td { padding: 4px; border-bottom: 1px solid #f0f2f5; white-space: nowrap; }
 .checkpoints tbody tr { cursor: pointer; }
 .checkpoints tbody tr:hover { background: #f6f9fc; }
